@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -10,11 +10,8 @@ import {
   Bookmark,
   Languages,
   Sparkles,
-  Download,
-  Check,
   ChevronRight,
   PanelRight,
-  LockKeyhole,
 } from "lucide-react";
 import { TaskArt } from "./TaskArt";
 import { courses } from "./courses";
@@ -103,7 +100,7 @@ const tasks = [
   ],
   [
     "Copilot 提效",
-    "套用验证过的指令，让 AI 帮你起草初稿。",
+    "查看指令和示例结果，了解如何描述任务。",
     "Copilot 演练",
     "#sandbox",
   ],
@@ -118,7 +115,7 @@ export function Tasks() {
             title="从手头的任务开始"
             desc="选一个真实场景，跟着教程做出可交付的成品。"
           />
-          <a className="quiet" href="#tutorials">
+          <a className="quiet" href="/tutorials">
             全部教程 <ArrowRight size={15} />
           </a>
         </div>
@@ -157,12 +154,12 @@ export function Toolbox() {
     } catch {}
   }, []);
   const cards = [
-    ["源文件库", "直接套用可编辑的办公文件。", FolderOpen],
+    ["练习文件（筹备中）", "加入候补，练习包上线后通过邮件发送。", FolderOpen],
     ["结果核对清单", "提交之前，逐项确认交付标准。", ListChecks],
     ["公式一键复制", "按区域汇总销售额，替换数据即可。", Copy],
     ["学习进度本机保存", "勾选学完的教程，在这台设备继续。", Bookmark],
     ["双语表达", "为英文邮件与跨语言汇报准备表达范例。", Languages],
-    ["Copilot 指令库", "先看示例结果，再把指令带回工作。", Sparkles],
+    ["指令演练示例", "对照示例结果，练习描述自己的办公任务。", Sparkles],
   ] as const;
   return (
     <section className="band" id="tools">
@@ -176,7 +173,7 @@ export function Toolbox() {
               <p>{desc}</p>
               {i === 0 ? (
                 <a className="tool-link" href="#claim">
-                  .pptx　.xlsx　.docx <Download size={14} />
+                  加入练习包候补 <ArrowRight size={14} />
                 </a>
               ) : i === 1 ? (
                 <div className="checks">
@@ -257,7 +254,7 @@ export function Sandbox() {
       <div className="bound">
         <SectionTitle
           label="COPILOT LAB"
-          title="先试一条 Copilot 指令"
+          title="Copilot 指令演练示例"
           desc="点击指令，预览对应的交付结果。以下为模拟演练，不调用实时 AI。"
         />
         <div className="lab">
@@ -336,27 +333,18 @@ export function Plans() {
                 </a>
               ))}
             </div>
+            <a className="tool-link" href="/tutorials">查看全部教程 →</a>
           </article>
           {[
-            [
-              "模板 / Prompt 包",
-              "¥29–¥59",
-              "拿来即用的办公模板与按场景整理的指令。",
-            ],
-            [
-              "系统课 + 源文件库",
-              "¥199–¥399",
-              "跟着完整项目学习，获得配套的可编辑源文件。",
-            ],
-          ].map(([n, p, d]) => (
+            ["模板 / Prompt 包", "¥29–¥59", "计划按办公场景整理模板与指令，可登记上线通知。", "template-pack"],
+            ["系统实操课", "¥199–¥399", "计划围绕完整办公项目编排课程，可登记上线通知。", "system-course"],
+          ].map(([n, p, d, tier]) => (
             <article key={n}>
               <small>筹备中</small>
               <h3>{n}</h3>
               <strong>{p}</strong>
               <p>{d}</p>
-              <button disabled>
-                <LockKeyhole size={15} /> 筹备中，暂未开放
-              </button>
+              <a className="plan-notify" href={`#claim-${tier}`} aria-label={`${n}：上线通知我`}>上线通知我 <ArrowRight size={15} /></a>
             </article>
           ))}
         </div>
@@ -365,37 +353,45 @@ export function Plans() {
   );
 }
 export function Signup() {
-  const [done, set] = useState(false);
-  const input = useRef<HTMLInputElement>(null);
+  const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => '');
+  const tier = hash === '#claim-template-pack' ? 'template-pack' : hash === '#claim-system-course' ? 'system-course' : 'practice-kit';
+  return <WaitlistForm key={tier} tier={tier} />;
+}
+function subscribeHash(update: () => void) {
+  window.addEventListener('hashchange', update);
+  return () => window.removeEventListener('hashchange', update);
+}
+function WaitlistForm({ tier }: { tier: string }) {
+  const [status, setStatus] = useState('');
+  const [pending, setPending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const label = tier === 'template-pack' ? '模板 / Prompt 包' : tier === 'system-course' ? '系统实操课' : '免费练习包';
   return (
     <section id="claim" className="band gray claim">
       <div className="bound">
-        <div className="overline">FREE PRACTICE KIT</div>
-        <h2>免费领练习包 + 50 条 Prompt</h2>
-        <p>3 套教程 · 276 分钟 · 持续更新</p>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            set(true);
-          }}
-        >
-          <input
-            ref={input}
-            required
-            type="email"
-            placeholder="输入你的邮箱"
-            aria-label="领取邮箱"
-            onChange={() => set(false)}
-          />
-          <button className="primary">
-            免费领取 <ArrowRight size={16} />
-          </button>
+        <span id="claim-template-pack" /><span id="claim-system-course" />
+        <div className="overline">WAITLIST</div>
+        <h2>{label}候补登记</h2>
+        <p>{tier === 'practice-kit' ? '练习包仍在筹备中，上线后将通过邮件发送。' : '档位仍在筹备中，上线后邮件通知，不涉及付款。'}</p>
+        <form onSubmit={async (e) => {
+          e.preventDefault();
+          if (pending) return;
+          const form = e.currentTarget;
+          const email = new FormData(form).get('email');
+          setPending(true); setFailed(false); setStatus('正在提交…');
+          try {
+            const res = await fetch('/api/waitlist', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email, tier, source: 'homepage'}) });
+            const result = await res.json();
+            if (!res.ok || !result || typeof result !== 'object' || !('ok' in result) || result.ok !== true) throw new Error(res.status === 503 ? '候补登记暂未开放' : res.status === 400 ? '请检查邮箱和登记信息' : '暂时无法确认登记，请稍后重试');
+            form.reset(); setStatus(`已收到你的${label}候补登记，上线后会发邮件通知你。`);
+          } catch (err) {
+            setFailed(true); setStatus(err instanceof Error && ['候补登记暂未开放','请检查邮箱和登记信息'].includes(err.message) ? err.message : '暂时无法确认登记，请稍后重试');
+          } finally { setPending(false); }
+        }}>
+          <input required type="email" name="email" autoComplete="email" maxLength={254} placeholder="输入你的邮箱" aria-label="候补通知邮箱" disabled={pending} />
+          <button disabled={pending} className="primary">{pending ? '提交中…' : '加入候补'} <ArrowRight size={16} /></button>
         </form>
-        <small role="status">
-          {done
-            ? "演示完成：邮箱未保存，未发送邮件。"
-            : "前端演示，不收集邮箱或发送邮件。"}
-        </small>
+        <small role="status">{status}{failed && <>。联系邮箱：<a href="mailto:founder@zzgcopilot.com">founder@zzgcopilot.com</a></>}</small>
       </div>
     </section>
   );

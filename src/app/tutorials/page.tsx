@@ -4,6 +4,12 @@ import { VisualSections } from '@/components/VisualSections'
 import { ContactForm } from '@/components/ContactForm'
 import { DEFAULT_NAVIGATION, getSanityNavigation, getSanityPublishedPostCount, getSanityPublishedPosts, getSanitySiteSettings, type SanityNavigationItem } from '@/lib/sanity-content'
 
+export const metadata = {
+  title: '全部教程 · Excel、PowerPoint 与 Word | ZZGCopilot',
+  description: '浏览和搜索 Microsoft 365 中文教程，按办公任务找到 Excel 数据分析、PowerPoint 演示制作和 Word 文档排版的学习步骤。',
+  alternates: { canonical: '/tutorials' },
+}
+
 export const dynamic = 'force-dynamic'
 
 type PostCard = {

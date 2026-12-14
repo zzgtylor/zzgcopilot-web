@@ -737,7 +737,7 @@
 .checks,
 .formula,
 .tool-link,
-.plans button,
+.plans .plan-notify,
 .lab aside button {
   display: flex;
   align-items: center;
@@ -833,7 +833,7 @@
   font-size: 33px;
   letter-spacing: -1.2px;
 }
-.plans button {
+.plans .plan-notify {
   justify-content: center;
   margin-top: auto;
   border-radius: 8px;
@@ -841,7 +841,8 @@
   color: #71747a;
   padding: 10px;
   font-size: 14px;
-  cursor: not-allowed;
+  cursor: pointer;
+  color: var(--ink);
 }
 .course-list a,
 .course-list small {
@@ -1003,9 +1004,14 @@ footer a:not(.brand) {
   .searchwrap {
     width: 135px;
   }
-  .herogrid {
-    padding-top: 35px;
-  }
+  .herogrid, .plans, .bento, .lab { grid-template-columns: minmax(0, 1fr); }
+  .herogrid { padding-top: 35px; }
+  .workbook:before { inset-inline: 0; }
+  .intro, .plans article, .bento article { min-width: 0; }
+  .intro h1 { white-space: normal; }
+  .formula { flex-wrap: wrap; max-width: 100%; }
+  .formula code { overflow-wrap: anywhere; }
+  .claim form input { flex-basis: 185px; }
   .intro h1 {
     margin: 15px 0;
   }
@@ -1122,36 +1128,36 @@ footer a:not(.brand) {
 }
 @font-face {
   font-family: OfficeCJK;
-  src: url("/home-cjk-0.ttf");
+  src: url("/home-cjk-0.ttf?v=waitlist");
   font-weight: 400;
   font-display: block;
 }
 @font-face {
   font-family: OfficeCJK;
-  src: url("/home-cjk-1.ttf");
+  src: url("/home-cjk-1.ttf?v=waitlist");
   font-weight: 500;
   font-display: block;
 }
 @font-face {
   font-family: OfficeCJK;
-  src: url("/home-cjk-2.ttf");
+  src: url("/home-cjk-2.ttf?v=waitlist");
   font-weight: 600;
   font-display: block;
 }
 @font-face {
   font-family: OfficeCJK;
-  src: url("/home-cjk-3.ttf");
+  src: url("/home-cjk-3.ttf?v=waitlist");
   font-weight: 700;
   font-display: block;
 }
 @font-face {
   font-family: OfficeCJK;
-  src: url("/home-cjk-4.ttf");
+  src: url("/home-cjk-4.ttf?v=waitlist");
   font-weight: 800;
   font-display: block;
 }
 .office-home {
-  font-family: Arial, "PingFang SC", "Microsoft YaHei", OfficeCJK, sans-serif;
+  font-family: OfficeCJK, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .office-home .overline {
   text-decoration: none;
@@ -1166,7 +1172,7 @@ footer a:not(.brand) {
     .task-art small,
     .formula code
   ) {
-  font-family: Arial, OfficeCJK, sans-serif;
+  font-family: OfficeCJK, Arial, sans-serif;
 }
 .office-home .sheet-tag span {
   font-family: inherit;

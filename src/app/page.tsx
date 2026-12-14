@@ -1,5 +1,4 @@
 import {
-  Download,
   ArrowRight,
   BookOpen,
   Clock3,
@@ -19,9 +18,9 @@ import { courses } from "@/components/home/courses";
 import "./home.css";
 
 export const metadata = {
-  title: "ZZGCopilot · Microsoft 365 中文实操教程与源文件",
-  description:
-    "从办公任务出发，用 Excel、Word、PowerPoint 中文分步教程、可套用的源文件与 Copilot 指令完成交付。",
+  title: "ZZGCopilot · Microsoft 365 中文实操教程",
+  description: "从手头的办公难题入手，跟着 Excel、Word、PowerPoint 中文分步教程，完成表格汇总、文档排版和述职演示。",
+  alternates: { canonical: "/" },
 };
 function Brand() {
   return (
@@ -44,7 +43,7 @@ export default function Home() {
               首页
             </a>
             <a href="#tasks">实操任务</a>
-            <a href="#tutorials">全部教程</a>
+            <a href="/tutorials">全部教程</a>
             <a href="#about">关于</a>
           </nav>
           <SearchBox />
@@ -59,15 +58,14 @@ export default function Home() {
               </div>
               <h1>别再熬夜调格式。</h1>
               <p>
-                中文分步教程，配可直接套用的源文件与验证过的 Copilot
-                指令——从手头的办公难题入手，做完就能交差。
+                从手头的办公难题入手，跟着中文分步教程做表格、排文档、写汇报，做完就能交差。练习包上线后将通过邮件发送。
               </p>
               <div className="actions">
                 <a className="primary" href="#claim">
-                  <Download size={17} />
-                  免费领练习包 + 50 条 Prompt
+                  <BookOpen size={17} />
+                  加入候补，领取练习包
                 </a>
-                <a className="secondary" href="#tutorials">
+                <a className="secondary" href="/tutorials">
                   浏览全部教程 <ArrowRight size={15} />
                 </a>
               </div>

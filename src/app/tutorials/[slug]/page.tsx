@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import { getSanityPost, getSanityPublishedPosts, getSanitySiteSettings } from '@/lib/sanity-content'
+import { getSanityConfig, getSanityPost, getSanityPublishedPosts, getSanitySiteSettings } from '@/lib/sanity-content'
 import { PortableContent } from '@/components/PortableContent'
 import { Comments } from '@/components/Comments'
 import { CheckoutButton } from '@/components/CheckoutButton'
@@ -86,6 +86,9 @@ function formatDate(iso: string | null) {
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const post = await getPost(slug)
+  if (!post && !getSanityConfig() && ['powerpoint-software-complete-guide', 'word-software-complete-guide'].includes(slug)) {
+    redirect(`https://zzgcopilot-vercel-preview.vercel.app/tutorials/${slug}`)
+  }
   if (!post) notFound()
   const settings = await getSanitySiteSettings()
   const relatedPosts = settings.relatedPostsEnabled

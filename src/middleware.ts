@@ -18,6 +18,15 @@ async function managedRedirect(pathname: string): Promise<{ targetPath: string; 
 export default async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl
 
+    if (/^\/en(?:-assets)?(?:\/|$)/.test(pathname)) {
+        if (!['GET', 'HEAD'].includes(request.method)) return new NextResponse(null, { status: 405 })
+        const upstream = new URL('https://zzgcopilot-vercel-preview.vercel.app')
+        upstream.pathname = pathname
+        upstream.search = request.nextUrl.search
+        return NextResponse.rewrite(upstream, { request: { headers: new Headers({ accept: request.headers.get('accept') || '*/*' }) } })
+    }
+    if (pathname === '/api/waitlist') return NextResponse.next()
+
     if ((pathname.startsWith('/admin') && pathname !== '/admin/engagement' && pathname !== '/admin/analytics') || pathname === '/login' || pathname === '/register') {
         return NextResponse.redirect(SANITY_STUDIO_URL, 307)
     }
