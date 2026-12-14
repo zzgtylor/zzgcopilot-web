@@ -47,6 +47,9 @@ export default async function middleware(request: NextRequest) {
     if (pathname === '/home-catalog.ttf' || pathname === '/home-share.png') return NextResponse.next()
   if (/^\/home-cjk-(?:(?:[0-4]|extra)\.ttf|LICENSE\.txt)$/.test(pathname)) return NextResponse.next()
 
+    if (/^\/tutorials(?:\/(?:excel|powerpoint-software-complete-guide|word-software-complete-guide))?$/.test(pathname) || /^\/course-figures\/[\w-]+\.png$/.test(pathname)) return NextResponse.next()
+    if (pathname === '/about' || pathname === '/privacy-policy') return NextResponse.rewrite(new URL(`/pages${pathname}`, request.url))
+
     const redirect = await managedRedirect(pathname)
     if (redirect?.targetPath) return NextResponse.redirect(new URL(redirect.targetPath, request.url), redirect.statusCode === 307 ? 307 : 308)
 

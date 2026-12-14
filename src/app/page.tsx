@@ -1,8 +1,5 @@
-import {
-  ArrowRight,
-  PanelsTopLeft,
-  Search,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { Brand, SiteHeader } from "@/components/home/SiteHeader";
 import { Comparison } from "@/components/home/Comparison";
 import {
   Tasks,
@@ -26,33 +23,11 @@ export const metadata = {
   openGraph: { type: "website", locale: "zh_CN", siteName: "ZZGCopilot", url: "/", title, description, images: [shareImage] },
   twitter: { card: "summary_large_image", title, description, images: [shareImage] },
 } as const satisfies import("next").Metadata;
-function Brand() {
-  return (
-    <a className="brand" href="/" aria-label="ZZGCopilot 首页">
-      <span className="brandmark">
-        <PanelsTopLeft size={21} />
-      </span>
-      ZZGCopilot
-    </a>
-  );
-}
+
 export default function Home() {
   return (
     <div className="office-home font-sans">
-      <header className="topbar">
-        <div className="bound navrow">
-          <Brand />
-          <nav aria-label="主导航">
-            <a className="active" href="#home">
-              首页
-            </a>
-            <a href="#tasks">实操任务</a>
-            <a href="/tutorials">全部教程</a>
-            <a href="#about">关于</a>
-            <a className="catalog-search" href="/tutorials?focus=search" aria-label="搜索教程"><Search aria-hidden="true" size={18} /></a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader home />
       <main id="home">
         <section className="hero">
           <div className="bound herogrid">
@@ -108,8 +83,8 @@ export default function Home() {
           </div>
           <div>
             <strong>关于</strong>
-            <a href="https://zzgcopilot.com/about">关于本站</a>
-            <a href="https://zzgcopilot.com/privacy-policy">隐私政策</a>
+            <a href="/about">关于本站</a>
+            <a href="/privacy-policy">隐私政策</a>
           </div>
         </div>
         <p className="bound catalog-footnote">持续更新中 · 最近更新：2026 年 9 月 · 累计 3 套完整图文教程</p>

@@ -4,17 +4,20 @@ import { readFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
-test('tutorial archive retains the existing visual shell while reading navigation from Sanity', () => {
-  const home = read('src/app/tutorials/page.tsx')
-  assert.match(home, /getSanityNavigation/)
-  assert.match(home, /getSanitySiteSettings/)
-  assert.match(home, /site-home/)
-  assert.match(read('src/app/globals.css'), /--site-surface, #f8f9fa/)
-  assert.match(home, /settings\.homepageSectionTitle/)
-  assert.match(home, /settings\.homepageCtaLabel/)
-  assert.match(home, /getSanityPublishedPostCount/)
-  assert.match(home, /name="q"/)
-  assert.match(home, /pageHref/)
+test('tutorial archive shares the homepage brand, searchable catalog and local readers', () => {
+  const archive = read('src/app/tutorials/page.tsx')
+  assert.match(archive, /<SiteHeader/)
+  assert.match(read('src/app/page.tsx'), /<SiteHeader home/)
+  assert.match(archive, /courses\.filter/)
+  assert.match(archive, /name="q"/)
+  assert.match(archive, /autoFocus=/)
+  for (const slug of ['excel', 'powerpoint-software-complete-guide', 'word-software-complete-guide']) {
+    assert.ok(read('src/components/home/courses.ts').includes(`/tutorials/${slug}`))
+    const { article } = JSON.parse(read(`src/content/published/${slug}.json`))
+    assert.match(article, /<h2/)
+    assert.doesNotMatch(article, /<script\b|\sonclick=/i)
+  }
+  assert.doesNotMatch(read('src/app/tutorials/[slug]/page.tsx'), /zzgcopilot-vercel-preview/)
 })
 
 test('unified Sanity settings center controls the tutorial archive without changing its defaults', () => {
@@ -29,7 +32,7 @@ test('unified Sanity settings center controls the tutorial archive without chang
     assert.match(content, new RegExp(field))
   }
   assert.match(layout, /data-card-columns/)
-  assert.match(home, /site-card-grid/)
+  assert.match(home, /catalog-grid/)
   assert.match(css, /--site-card-image-height/)
 })
 
@@ -72,7 +75,7 @@ test('controlled theme and template center provides safe one-click presets witho
   assert.match(settings, /name: 'themePreset'/)
   assert.match(settings, /name: 'cardStyle'/)
   assert.match(layout, /data-site-theme/)
-  assert.match(home, /site-card/)
+  assert.match(home, /office-home/)
 })
 
 test('template, module, and content-model centers provide reversible no-code operations', () => {
