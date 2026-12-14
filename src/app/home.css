@@ -1174,7 +1174,7 @@ footer a:not(.brand) {
 }
 @font-face {
   font-family: OfficeCJKExtra;
-  src: url('/home-cjk-extra.ttf') format('truetype');
+  src: url('/home-cjk-extra.ttf?v=type') format('truetype');
   font-display: swap;
 }
 .office-home {
