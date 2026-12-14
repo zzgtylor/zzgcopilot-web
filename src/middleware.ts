@@ -35,6 +35,8 @@ export default async function middleware(request: NextRequest) {
 
     if (pathname === '/sitemap.xml') return NextResponse.rewrite(new URL('/api/sitemap', request.url))
 
+    if (/^\/home-cjk-(?:[0-4]\.ttf|LICENSE\.txt)$/.test(pathname)) return NextResponse.next()
+
     const redirect = await managedRedirect(pathname)
     if (redirect?.targetPath) return NextResponse.redirect(new URL(redirect.targetPath, request.url), redirect.statusCode === 307 ? 307 : 308)
 
@@ -58,6 +60,7 @@ export default async function middleware(request: NextRequest) {
         pathname === '/admin/engagement' ||
         pathname === '/admin/analytics' ||
         pathname === '/account' ||
+        pathname === '/tutorials' ||
         pathname.startsWith('/_next') ||
         pathname.startsWith('/tutorials/') ||
         pathname.startsWith('/pages/') ||

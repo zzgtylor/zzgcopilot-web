@@ -4,8 +4,8 @@ import { readFileSync } from 'node:fs'
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')
 
-test('homepage retains the existing visual shell while reading navigation from Sanity', () => {
-  const home = read('src/app/page.tsx')
+test('tutorial archive retains the existing visual shell while reading navigation from Sanity', () => {
+  const home = read('src/app/tutorials/page.tsx')
   assert.match(home, /getSanityNavigation/)
   assert.match(home, /getSanitySiteSettings/)
   assert.match(home, /site-home/)
@@ -17,11 +17,11 @@ test('homepage retains the existing visual shell while reading navigation from S
   assert.match(home, /pageHref/)
 })
 
-test('unified Sanity settings center controls the homepage without changing its defaults', () => {
+test('unified Sanity settings center controls the tutorial archive without changing its defaults', () => {
   const settings = read('sanity-studio/schemaTypes/siteSettingsType.ts')
   const content = read('src/lib/sanity-content.ts')
   const layout = read('src/app/layout.tsx')
-  const home = read('src/app/page.tsx')
+  const home = read('src/app/tutorials/page.tsx')
   const css = read('src/app/globals.css')
   assert.match(read('sanity-studio/structure.ts'), /网站设置中心/)
   for (const field of ['showHeaderSearch', 'showHeaderCta', 'postsPerPage', 'homepageMaxWidth', 'cardColumns', 'cardGap', 'cardImageHeight', 'showCardCategory', 'showCardDate', 'showCardReadingTime', 'showFooter']) {
@@ -60,7 +60,7 @@ test('controlled theme and template center provides safe one-click presets witho
   const center = read('sanity-studio/components/ThemeTemplateCenter.tsx')
   const settings = read('sanity-studio/schemaTypes/siteSettingsType.ts')
   const layout = read('src/app/layout.tsx')
-  const home = read('src/app/page.tsx')
+  const home = read('src/app/tutorials/page.tsx')
   assert.match(center, /经典教程/)
   assert.match(center, /极简蓝白/)
   assert.match(center, /暖色杂志/)
