@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   Search,
-  FolderOpen,
   ListChecks,
   Copy,
   Sparkles,
@@ -110,7 +109,7 @@ export function Tasks() {
         <div className="sectionhead">
           <SectionTitle
             label="TASK LIBRARY"
-            title="从手头的任务开始"
+            title="按办公场景查找"
             desc="选一个真实场景，跟着教程做出可交付的成品。"
           />
           <a className="quiet" href="/tutorials">
@@ -138,52 +137,44 @@ export function Tasks() {
 }
 export function FeaturedCourses() {
   return (
-    <section className="band catalog" id="tutorials" aria-label="精选教程目录">
+    <section className="band gray" id="tutorials" aria-label="核心教程目录">
       <div className="bound">
-        <div className="sectionhead">
-          <SectionTitle label="TUTORIAL LIBRARY" title="精选教程目录" />
-          <a className="quiet" href="/tutorials">查看全部教程 <ArrowRight size={15} /></a>
-        </div>
-        <div className="catalog-grid">
-          {courses.map(c => <article key={c.url}>
-            <div className="catalog-meta">{c.time} 分钟</div>
-            <h3>{c.title}</h3>
-            <p>{c.summary}</p>
-            <div className="catalog-bottom"><small>更新于 <time dateTime={c.date}>{c.date}</time></small>
-              <a href={c.url} aria-label={`开始阅读：${c.title}`}>开始阅读 <span aria-hidden="true">→</span></a>
+        <SectionTitle label="TUTORIAL LIBRARY" title="核心教程目录" desc="全站教程均采用单页长图文排版，无付费墙、无弹窗，支持 Ctrl+F 随时检索。" />
+        <div className="guide-list">
+          {courses.map(c => <article className="guide" key={c.url}>
+            <div><small>{c.chapters} 章 · {c.time} 分钟 · 单页完整阅读</small>
+              <h3>{c.title}</h3><p>{c.summary}</p>
+              <ul className="guide-tags">{c.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+              <a className="primary" href={c.url} aria-label={`从头开始阅读：${c.app}`}>从头开始阅读 →</a>
             </div>
+            <div className="guide-index"><strong>章节节选</strong><ul>{c.contents.map(([text, anchor]) => <li key={text}><a href={`${c.url}#${anchor}`}>{text}<ArrowUpRight size={15} /></a></li>)}</ul></div>
           </article>)}
         </div>
       </div>
     </section>
   );
 }
-const formula = '=SUMIF(A2:A20,"华东区",B2:B20)';
+const formula = '=SUMIF(表1[地区],"华东",表1[金额])';
 export function Toolbox() {
   const [copy, setCopy] = useState("");
   const cards = [
-    ["formula", "公式一键复制", "按区域汇总销售额，替换数据即可。", Copy],
-    ["checklist", "结果核对清单", "提交之前，逐项确认交付标准。", ListChecks],
-    ["sandbox", "指令演练示例", "对照示例结果，练习描述自己的办公任务。", Sparkles],
-    ["files", "练习文件（筹备中）", "加入候补，练习包上线后通过邮件发送。", FolderOpen],
+    ["formula", "按区域汇总金额", "用表名和列名引用数据，新增行也会纳入计算。", Copy, "节选自 Excel 教程"],
+    ["checklist", "定稿前检查清单", "另存定稿版前，逐项确认文档已清理。", ListChecks, "节选自 Word 教程"],
+    ["sandbox", "逐页修改演示文稿", "先审阅提纲，再一次处理一页或一组相邻页面。", Sparkles, "节选自 PowerPoint 教程"],
   ] as const;
   return (
     <section className="band" id="tools">
       <div className="bound">
-        <SectionTitle label="WORK TOOLKIT" title="把方法，变成工具。" />
-        <div className="bento">
-          {cards.map(([id, name, desc, Icon]) => (
+        <SectionTitle label="INSIDE THE GUIDES" title="教程里不仅讲原理，还配有现成参考" />
+        <div className="bento excerpts">
+          {cards.map(([id, name, desc, Icon, source]) => (
             <article key={id} className={id === 'sandbox' ? "ai-tile" : ""}>
-              <Icon size={23} />
+              <small className="excerpt-source"><Icon size={16} />{source}</small>
               <h3>{name}</h3>
               <p>{desc}</p>
-              {id === 'files' ? (
-                <a className="tool-link" href="#claim">
-                  加入练习包候补 <ArrowRight size={14} />
-                </a>
-              ) : id === 'checklist' ? (
+              {id === 'checklist' ? (
                 <div className="checks">
-                  {["格式一致", "数值核对", "文件命名"].map((x) => (
+                  {["修订清零", "批注清零", "域已更新"].map((x) => (
                     <label key={x}>
                       <input type="checkbox" /> {x}
                     </label>
@@ -207,12 +198,13 @@ export function Toolbox() {
                 </button>
               ) : (
                 <a className="tool-link" href="#sandbox">
-                  打开演练沙盒 <ArrowRight size={14} />
+                  查看指令示例 →
                 </a>
               )}
             </article>
           ))}
         </div>
+        <Sandbox />
       </div>
     </section>
   );
@@ -225,13 +217,8 @@ const prompts = [
 export function Sandbox() {
   const [sel, set] = useState(0);
   return (
-    <section className="band gray" id="sandbox">
-      <div className="bound">
-        <SectionTitle
-          label="COPILOT LAB"
-          title="Copilot 指令演练示例"
-          desc="点击一条指令，预览对应的交付结果。"
-        />
+    <section id="sandbox" aria-label="Copilot 指令示例">
+      <div>
         <div className="lab">
           <span className="lab-badge">静态示例</span>
           <aside>
@@ -289,26 +276,6 @@ export function Sandbox() {
     </section>
   );
 }
-export function Plans() {
-  return (
-    <section id="resources" className="band resource-preview">
-      <div className="bound">
-        <h2>进阶资源 <span>· 筹备中</span></h2>
-        <div className="resource-strip">
-          {[
-            ["模板 / Prompt 包", "¥29–¥59", "template-pack"],
-            ["系统实操课", "¥199–¥399", "system-course"],
-          ].map(([n, p, tier]) => (
-            <article key={tier}>
-              <div><h3>{n}</h3><p>预计 {p}</p></div>
-              <a className="plan-notify" href={`#claim-${tier}`} aria-label={`${n}：上线通知我`}>上线通知我</a>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
 export function Signup() {
   const hash = useSyncExternalStore(subscribeHash, () => window.location.hash, () => '');
   const tier = hash === '#claim-template-pack' ? 'template-pack' : hash === '#claim-system-course' ? 'system-course' : 'practice-kit';
@@ -325,12 +292,12 @@ function WaitlistForm({ tier }: { tier: string }) {
   const label = tier === 'template-pack' ? '模板 / Prompt 包' : tier === 'system-course' ? '系统实操课' : '免费练习包';
   return (
     <section id="claim" className="band gray claim">
-      <div className="bound">
-        <span id="claim-template-pack" /><span id="claim-system-course" />
-        <div className="overline">WAITLIST</div>
-        <h2>{label}候补登记</h2>
-        <p>{tier === 'practice-kit' ? '练习包仍在筹备中，上线后将通过邮件发送。' : '档位仍在筹备中，上线后邮件通知，不涉及付款。'}</p>
-        <form onSubmit={async (e) => {
+      <div className="bound notice-row">
+        <div><span id="claim-template-pack" /><span id="claim-system-course" />
+          <h2>{tier === 'practice-kit' ? '上线通知与首批练习包登记' : `${label}上线通知登记`}</h2>
+          <p>配套练习文件与进阶模板正在整理中，留个邮箱，上线后发你。</p>
+        </div>
+        <div><form onSubmit={async (e) => {
           e.preventDefault();
           if (pending) return;
           const form = e.currentTarget;
@@ -345,10 +312,11 @@ function WaitlistForm({ tier }: { tier: string }) {
             setFailed(true); setStatus(err instanceof Error && ['候补登记暂未开放','请检查邮箱和登记信息'].includes(err.message) ? err.message : '暂时无法确认登记，请稍后重试');
           } finally { setPending(false); }
         }}>
-          <input required type="email" name="email" autoComplete="email" maxLength={254} placeholder="输入你的邮箱" aria-label="候补通知邮箱" disabled={pending} />
+          <input required type="email" name="email" autoComplete="email" maxLength={254} placeholder="输入你的邮箱" aria-label="候补通知邮箱" aria-describedby="email-purpose" disabled={pending} />
           <button disabled={pending} className="primary">{pending ? '提交中…' : '加入候补'} <ArrowRight size={16} /></button>
         </form>
-        <small role="status">{status}{failed && <>。联系邮箱：<a href="mailto:founder@zzgcopilot.com">founder@zzgcopilot.com</a></>}</small>
+        <small id="email-purpose">仅用于上线通知，不发垃圾邮件。</small>
+        <small role="status">{status}{failed && <>。联系邮箱：<a href="mailto:founder@zzgcopilot.com">founder@zzgcopilot.com</a></>}</small></div>
       </div>
     </section>
   );

@@ -5,15 +5,13 @@ import {
   Tasks,
   FeaturedCourses,
   Toolbox,
-  Sandbox,
-  Plans,
   Signup,
 } from "@/components/home/Sections";
 import { courses } from "@/components/home/courses";
 import "./home.css";
 
 const title = "ZZGCopilot · Microsoft 365 中文实操教程";
-const description = "从手头的办公难题入手，跟着 Excel、Word、PowerPoint 中文分步教程，完成表格汇总、文档排版和述职演示。";
+const description = "不用东拼西凑碎片技巧。Excel、PowerPoint、Word 3 套单页长图文指南，含分步操作、公式速查与交付核对清单，打开即读、随时检索。";
 const shareImage = { url: "/home-share.png", alt: "ZZGCopilot · Microsoft 365 中文实操教程", width: 1200, height: 630, type: "image/png" };
 
 export const metadata = {
@@ -35,15 +33,11 @@ export default function Home() {
               <div className="overline">
                 <i /> MICROSOFT 365 实操指南
               </div>
-              <h1>别再熬夜调格式。</h1>
-              <p>
-                跟着中文分步教程做表格、排文档、写汇报，从手头的真实任务开始。
-              </p>
+              <h1>把 Microsoft 365 <span className="inline-block">写透的</span><wbr /><span className="inline-block">中文实操教程。</span></h1>
+              <p>{description}</p>
               <div className="actions">
-                <a className="primary" href="/tutorials">
-                  浏览全部教程 <ArrowRight size={15} />
-                </a>
-                <a className="secondary" href="#claim">加入首批通知</a>
+                <a className="primary" href="#tutorials">开始阅读教程 <ArrowRight size={15} /></a>
+                <a className="secondary" href="#tasks">按办公场景查找</a>
               </div>
               <div className="stats">
                 <span><b>3</b> 套系统教程</span>
@@ -54,11 +48,9 @@ export default function Home() {
             <Comparison />
           </div>
         </section>
-        <Tasks />
         <FeaturedCourses />
+        <Tasks />
         <Toolbox />
-        <Sandbox />
-        <Plans />
         <Signup />
       </main>
       <footer id="about">
@@ -85,9 +77,10 @@ export default function Home() {
             <strong>关于</strong>
             <a href="/about">关于本站</a>
             <a href="/privacy-policy">隐私政策</a>
+            <a href="mailto:founder@zzgcopilot.com">founder@zzgcopilot.com</a>
           </div>
         </div>
-        <p className="bound catalog-footnote">持续更新中 · 最近更新：2026 年 9 月 · 累计 3 套完整图文教程</p>
+        <p className="bound catalog-footnote">持续更新中 · 累计 3 套完整图文教程 · 276 分钟实操内容</p>
         <div className="bound legal">
           <span>© 2026 ZZGCopilot</span>
           <span>本站为独立中文教程站，非 Microsoft 官方网站。</span>
