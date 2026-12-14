@@ -15,11 +15,17 @@ import {
 import { courses } from "@/components/home/courses";
 import "./home.css";
 
+const title = "ZZGCopilot · Microsoft 365 中文实操教程";
+const description = "从手头的办公难题入手，跟着 Excel、Word、PowerPoint 中文分步教程，完成表格汇总、文档排版和述职演示。";
+const shareImage = { url: "/home-share.png", alt: "ZZGCopilot · Microsoft 365 中文实操教程", width: 1200, height: 630, type: "image/png" };
+
 export const metadata = {
-  title: "ZZGCopilot · Microsoft 365 中文实操教程",
-  description: "从手头的办公难题入手，跟着 Excel、Word、PowerPoint 中文分步教程，完成表格汇总、文档排版和述职演示。",
+  title,
+  description,
   alternates: { canonical: "/" },
-};
+  openGraph: { type: "website", locale: "zh_CN", siteName: "ZZGCopilot", url: "/", title, description, images: [shareImage] },
+  twitter: { card: "summary_large_image", title, description, images: [shareImage] },
+} as const satisfies import("next").Metadata;
 function Brand() {
   return (
     <a className="brand" href="/" aria-label="ZZGCopilot 首页">

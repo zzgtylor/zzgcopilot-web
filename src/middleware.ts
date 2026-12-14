@@ -44,7 +44,7 @@ export default async function middleware(request: NextRequest) {
 
     if (pathname === '/sitemap.xml') return NextResponse.rewrite(new URL('/api/sitemap', request.url))
 
-    if (pathname === '/home-catalog.ttf') return NextResponse.next()
+    if (pathname === '/home-catalog.ttf' || pathname === '/home-share.png') return NextResponse.next()
   if (/^\/home-cjk-(?:(?:[0-4]|extra)\.ttf|LICENSE\.txt)$/.test(pathname)) return NextResponse.next()
 
     const redirect = await managedRedirect(pathname)

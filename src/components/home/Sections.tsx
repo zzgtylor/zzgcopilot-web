@@ -146,11 +146,11 @@ export function FeaturedCourses() {
         </div>
         <div className="catalog-grid">
           {courses.map(c => <article key={c.url}>
-            <div className="catalog-meta">{c.chapters && `${c.chapters} 章 · `}{c.time} 分钟</div>
+            <div className="catalog-meta">{c.time} 分钟</div>
             <h3>{c.title}</h3>
             <p>{c.summary}</p>
             <div className="catalog-bottom"><small>更新于 <time dateTime={c.date}>{c.date}</time></small>
-              <a href={c.url} aria-label={`开始阅读：${c.title}`}>开始阅读 <ArrowRight size={14} /></a>
+              <a href={c.url} aria-label={`开始阅读：${c.title}`}>开始阅读 <span aria-hidden="true">→</span></a>
             </div>
           </article>)}
         </div>
