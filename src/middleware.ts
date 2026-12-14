@@ -18,6 +18,15 @@ async function managedRedirect(pathname: string): Promise<{ targetPath: string; 
 export default async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl
 
+    if (/^\/en(?:-assets)?(?:\/|$)/.test(pathname)) {
+        if (!['GET', 'HEAD'].includes(request.method)) return new NextResponse(null, { status: 405 })
+        const upstream = new URL('https://zzgcopilot-vercel-preview.vercel.app')
+        upstream.pathname = pathname
+        upstream.search = request.nextUrl.search
+        return NextResponse.rewrite(upstream, { request: { headers: new Headers({ accept: request.headers.get('accept') || '*/*' }) } })
+    }
+    if (pathname === '/api/waitlist') return NextResponse.next()
+
     if ((pathname.startsWith('/admin') && pathname !== '/admin/engagement' && pathname !== '/admin/analytics') || pathname === '/login' || pathname === '/register') {
         return NextResponse.redirect(SANITY_STUDIO_URL, 307)
     }
@@ -34,6 +43,12 @@ export default async function middleware(request: NextRequest) {
     }
 
     if (pathname === '/sitemap.xml') return NextResponse.rewrite(new URL('/api/sitemap', request.url))
+
+    if (pathname === '/home-catalog.ttf' || pathname === '/home-share.png') return NextResponse.next()
+  if (/^\/home-cjk-(?:(?:[0-4]|extra)\.ttf|LICENSE\.txt)$/.test(pathname)) return NextResponse.next()
+
+    if (/^\/tutorials(?:\/(?:excel|powerpoint-software-complete-guide|word-software-complete-guide))?$/.test(pathname) || /^\/course-figures\/[\w-]+\.png$/.test(pathname)) return NextResponse.next()
+    if (pathname === '/about' || pathname === '/privacy-policy') return NextResponse.rewrite(new URL(`/pages${pathname}`, request.url))
 
     const redirect = await managedRedirect(pathname)
     if (redirect?.targetPath) return NextResponse.redirect(new URL(redirect.targetPath, request.url), redirect.statusCode === 307 ? 307 : 308)
@@ -58,6 +73,7 @@ export default async function middleware(request: NextRequest) {
         pathname === '/admin/engagement' ||
         pathname === '/admin/analytics' ||
         pathname === '/account' ||
+        pathname === '/tutorials' ||
         pathname.startsWith('/_next') ||
         pathname.startsWith('/tutorials/') ||
         pathname.startsWith('/pages/') ||

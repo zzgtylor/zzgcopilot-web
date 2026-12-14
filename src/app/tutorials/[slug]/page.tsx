@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { courses } from '@/components/home/courses'
+import { PublishedReader } from '@/components/PublishedReader'
 import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -47,7 +49,10 @@ async function getPost(slug: string): Promise<Post | null> {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
   const post = await getPost(slug)
-  if (!post) return { title: '文章未找到' }
+  if (!post) {
+    const course = courses.find(course => course.url === `/tutorials/${slug}`)
+    return course ? { title: `${course.title} · ZZGCopilot`, description: course.summary, alternates: { canonical: course.url } } : { title: '文章未找到' }
+  }
 
   const settings = await getSanitySiteSettings()
   const title = post.meta_title || post.title
@@ -86,6 +91,7 @@ function formatDate(iso: string | null) {
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const post = await getPost(slug)
+  if (!post && courses.some(course => course.url === `/tutorials/${slug}`)) return <PublishedReader slug={slug} />
   if (!post) notFound()
   const settings = await getSanitySiteSettings()
   const relatedPosts = settings.relatedPostsEnabled
