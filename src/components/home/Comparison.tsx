@@ -24,7 +24,7 @@ function Sheet({ clean }: { clean: boolean }) {
         <span>/ {clean ? "整理后" : "整理前"}</span>
       </div>
       <div className="table-title">
-        {clean ? "区域销售汇总" : "销售数据_最终版2"}
+        {clean ? "区域销售汇总" : "销售数据_最终版 2"}
       </div>
       <table>
         <thead>
@@ -46,7 +46,7 @@ function Sheet({ clean }: { clean: boolean }) {
               <td>
                 {clean
                   ? num
-                  : ["128500", "9.68万", "115,200", "82400元", "75600"][i]}
+                  : ["128500", "9.68 万", "115,200", "82400 元", "75600"][i]}
               </td>
               <td>
                 {clean ? (

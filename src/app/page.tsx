@@ -1,13 +1,10 @@
 import {
   ArrowRight,
   BookOpen,
-  Clock3,
-  Layers3,
   PanelsTopLeft,
 } from "lucide-react";
 import { Comparison } from "@/components/home/Comparison";
 import {
-  SearchBox,
   Tasks,
   Toolbox,
   Sandbox,
@@ -46,7 +43,6 @@ export default function Home() {
             <a href="/tutorials">全部教程</a>
             <a href="#about">关于</a>
           </nav>
-          <SearchBox />
         </div>
       </header>
       <main id="home">
@@ -54,37 +50,25 @@ export default function Home() {
           <div className="bound herogrid">
             <div className="intro">
               <div className="overline">
-                <i /> MICROSOFT 365 · EXCEL · WORD · POWERPOINT
+                <i /> MICROSOFT 365 实操指南
               </div>
               <h1>别再熬夜调格式。</h1>
               <p>
-                从手头的办公难题入手，跟着中文分步教程做表格、排文档、写汇报，做完就能交差。练习包上线后将通过邮件发送。
+                跟着中文分步教程做表格、排文档、写汇报。练习包上线后，我们会发邮件通知你。
               </p>
               <div className="actions">
                 <a className="primary" href="#claim">
                   <BookOpen size={17} />
-                  加入候补，领取练习包
+                  加入首批通知
                 </a>
                 <a className="secondary" href="/tutorials">
                   浏览全部教程 <ArrowRight size={15} />
                 </a>
               </div>
               <div className="stats">
-                {[
-                  [BookOpen, "3", "套系统教程"],
-                  [Clock3, "276", "分钟图文"],
-                  [Layers3, "49", "章 Excel 实战"],
-                ].map(([Icon, value, label]) => {
-                  const I = Icon as typeof BookOpen;
-                  return (
-                    <div key={String(value)}>
-                      <I size={15} />
-                      <span>
-                        <b>{String(value)}</b> {String(label)}
-                      </span>
-                    </div>
-                  );
-                })}
+                <span><b>3</b> 套系统教程</span>
+                <span>· <b>276</b> 分钟图文</span>
+                <span>· 覆盖 Excel / PPT / Word</span>
               </div>
             </div>
             <Comparison />

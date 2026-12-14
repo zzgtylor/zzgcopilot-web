@@ -7,7 +7,6 @@ export function TaskArt({ index }: { index: number }) {
       </span>
       {index === 0 ? (
         <div className="slide-mini">
-          <small>QUARTERLY REVIEW</small>
           <strong>季度工作汇报</strong>
           <i />
           <div className="slide-chart">
@@ -52,7 +51,6 @@ export function TaskArt({ index }: { index: number }) {
         </div>
       ) : index === 2 ? (
         <div className="word-mini">
-          <small>PROJECT REPORT</small>
           <strong>项目总结报告</strong>
           <b>一、项目概述</b>
           <i />

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -7,8 +7,6 @@ import {
   FolderOpen,
   ListChecks,
   Copy,
-  Bookmark,
-  Languages,
   Sparkles,
   ChevronRight,
   PanelRight,
@@ -127,10 +125,7 @@ export function Tasks() {
                 <h3>{name}</h3>
                 <p>{desc}</p>
                 <div className="cardlink">
-                  <span>
-                    <i />
-                    {link}
-                  </span>
+                  <span>{link}</span>
                   <ArrowUpRight size={16} />
                 </div>
               </div>
@@ -144,21 +139,10 @@ export function Tasks() {
 const formula = '=SUMIF(A2:A20,"华东区",B2:B20)';
 export function Toolbox() {
   const [copy, setCopy] = useState("");
-  const [progress, setProgress] = useState<boolean[]>([false, false, false]);
-  const [note, setNote] = useState("");
-  useEffect(() => {
-    try {
-      const p = JSON.parse(localStorage.getItem("zzg-course-checks") || "null");
-      if (Array.isArray(p) && p.length === 3)
-        setProgress(p.map((x) => x === true));
-    } catch {}
-  }, []);
   const cards = [
     ["练习文件（筹备中）", "加入候补，练习包上线后通过邮件发送。", FolderOpen],
     ["结果核对清单", "提交之前，逐项确认交付标准。", ListChecks],
     ["公式一键复制", "按区域汇总销售额，替换数据即可。", Copy],
-    ["学习进度本机保存", "勾选学完的教程，在这台设备继续。", Bookmark],
-    ["双语表达", "为英文邮件与跨语言汇报准备表达范例。", Languages],
     ["指令演练示例", "对照示例结果，练习描述自己的办公任务。", Sparkles],
   ] as const;
   return (
@@ -167,7 +151,7 @@ export function Toolbox() {
         <SectionTitle label="WORK TOOLKIT" title="把方法，变成工具。" />
         <div className="bento">
           {cards.map(([name, desc, Icon], i) => (
-            <article key={name} className={i === 5 ? "ai-tile" : ""}>
+            <article key={name} className={i === 3 ? "ai-tile" : ""}>
               <Icon size={23} />
               <h3>{name}</h3>
               <p>{desc}</p>
@@ -199,37 +183,6 @@ export function Toolbox() {
                   <Copy size={14} />
                   <span role="status">{copy}</span>
                 </button>
-              ) : i === 3 ? (
-                <>
-                  <div className="checks">
-                    {courses.map((c, n) => (
-                      <label key={c.app}>
-                        <input
-                          type="checkbox"
-                          checked={progress[n]}
-                          onChange={() => {
-                            const p = progress.map((v, j) =>
-                              j === n ? !v : v,
-                            );
-                            setProgress(p);
-                            try {
-                              localStorage.setItem(
-                                "zzg-course-checks",
-                                JSON.stringify(p),
-                              );
-                            } catch {
-                              setNote("浏览器未允许保存");
-                            }
-                          }}
-                        />{" "}
-                        {c.app}
-                      </label>
-                    ))}
-                  </div>
-                  <small role="status">{note}</small>
-                </>
-              ) : i === 4 ? (
-                <small className="tag">规划中</small>
               ) : (
                 <a className="tool-link" href="#sandbox">
                   打开演练沙盒 <ArrowRight size={14} />
@@ -255,9 +208,10 @@ export function Sandbox() {
         <SectionTitle
           label="COPILOT LAB"
           title="Copilot 指令演练示例"
-          desc="点击指令，预览对应的交付结果。以下为模拟演练，不调用实时 AI。"
+          desc="点击一条指令，预览对应的交付结果。"
         />
         <div className="lab">
+          <span className="lab-badge">静态示例</span>
           <aside>
             <b>
               <Sparkles size={19} /> Copilot 侧边栏
@@ -323,16 +277,11 @@ export function Plans() {
             <small>自助学习</small>
             <h3>免费教程库</h3>
             <strong>¥0</strong>
-            <div className="course-list">
-              {courses.map((c) => (
-                <a href={c.url} key={c.app}>
-                  <b>{c.title} ↗</b>
-                  <small>
-                    {c.date} · {c.time} 分钟
-                  </small>
-                </a>
-              ))}
-            </div>
+            <ul className="plan-benefits">
+              <li>Excel / PPT / Word 3 套完整图文</li>
+              <li>总计 276 分钟分步实操</li>
+              <li>持续更新，打开即学</li>
+            </ul>
             <a className="tool-link" href="/tutorials">查看全部教程 →</a>
           </article>
           {[

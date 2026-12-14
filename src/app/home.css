@@ -148,7 +148,12 @@
 .results svg {
   flex-shrink: 0;
 }
+.hero .overline,
+.stats {
+  flex-wrap: wrap;
+}
 .hero {
+  overflow-x: clip;
   position: relative;
   background: #fff;
 }
@@ -719,11 +724,15 @@
 .cardlink span {
   gap: 6px;
 }
-.bento,
+.bento {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.bento article {
+  padding: clamp(32px, 4vw, 54px);
+}
 .plans {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.bento article,
 .plans article {
   padding: 26px;
 }
@@ -767,7 +776,17 @@
 .formula code {
   overflow-wrap: anywhere;
 }
+.lab-badge {
+  position: absolute;
+  inset: 12px 14px auto auto;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 12px;
+}
 .lab {
+  position: relative;
   display: grid;
   grid-template-columns: 0.85fr 1.7fr;
   margin-top: 26px;
@@ -844,18 +863,14 @@
   cursor: pointer;
   color: var(--ink);
 }
-.course-list a,
-.course-list small {
-  display: block;
-}
-.course-list a {
+.plan-benefits {
+  margin: 9px 0 15px;
   font-size: 14px;
-  padding: 11px 0;
-  border-top: 1px solid var(--line);
-}
-.course-list small {
+  line-height: 1.75;
   color: var(--muted);
-  margin-top: 3px;
+}
+.plans .tool-link {
+  margin-top: auto;
 }
 .claim {
   text-align: center;
@@ -979,6 +994,19 @@ footer a:not(.brand) {
     grid-template-columns: 2fr 1fr 1fr 1fr;
   }
 }
+@media (width < 640px) {
+  .sheet-frame .sheet {
+    width: 100%;
+    padding: 14px 6px;
+  }
+  .sheet td, .sheet th {
+    padding: 3px 2px;
+    font-size: 10px;
+    white-space: normal;
+  }
+  .clean em { display: none; }
+  .divider b { top: auto; bottom: 3px; transform: translateX(-50%); width: 24px; height: 24px; }
+}
 @media (max-width: 600px) {
   .bound {
     width: calc(100% - 36px);
@@ -1042,18 +1070,6 @@ footer a:not(.brand) {
   }
   .comp {
     height: 248px;
-  }
-  .sheet {
-    width: 54cqw;
-    padding: 14px 7px;
-  }
-  .sheet td,
-  .sheet th {
-    padding: 3px;
-    font-size: 9px;
-  }
-  .clean em {
-    display: none;
   }
   .sectionhead {
     align-items: start;
@@ -1156,8 +1172,13 @@ footer a:not(.brand) {
   font-weight: 800;
   font-display: block;
 }
+@font-face {
+  font-family: OfficeCJKExtra;
+  src: url('/home-cjk-extra.ttf') format('truetype');
+  font-display: swap;
+}
 .office-home {
-  font-family: OfficeCJK, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: OfficeCJK, OfficeCJKExtra, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 .office-home .overline {
   text-decoration: none;

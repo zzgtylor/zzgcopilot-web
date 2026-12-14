@@ -25,7 +25,7 @@ type PostCard = {
 type NavigationItem = SanityNavigationItem
 
 const legacyTutorial = {
-  title: 'Word软件使用全攻略教程',
+  title: 'Word 软件使用全攻略教程',
   href: '/word-tutorial/',
   coverImage: '',
   category: '入门基础',
@@ -83,7 +83,7 @@ export default async function HomePage({ searchParams }: { searchParams?: Promis
         </div>
 
         <div className="flex shrink-0 items-center gap-3.5">
-          {settings.showHeaderSearch ? <form action="/tutorials" method="get" className="relative hidden sm:block">
+          {settings.showHeaderSearch ? <form action="/tutorials" method="get" className="relative">
             <input
               type="search"
               name="q"
