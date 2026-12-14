@@ -142,7 +142,7 @@ export function FeaturedCourses() {
         <SectionTitle label="TUTORIAL LIBRARY" title="核心教程目录" desc="全站教程均采用单页长图文排版，无付费墙、无弹窗，支持 Ctrl+F 随时检索。" />
         <div className="guide-list">
           {courses.map(c => <article className="guide" key={c.url}>
-            <div><small>{c.chapters} 章 · {c.time} 分钟 · 单页完整阅读</small>
+            <div><small>{c.chapters}章·{c.time}分钟·单页完整阅读</small>
               <h3>{c.title}</h3><p>{c.summary}</p>
               <ul className="guide-tags">{c.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
               <a className="primary" href={c.url} aria-label={`从头开始阅读：${c.app}`}>从头开始阅读 →</a>

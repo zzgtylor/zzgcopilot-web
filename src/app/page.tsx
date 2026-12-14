@@ -69,7 +69,7 @@ export default function Home() {
           </div>
           <div>
             <strong>资源</strong>
-            <a href="#tools">实操工具箱</a>
+            <a href="#tools">现成参考</a>
             <a href="#sandbox">Copilot 指令</a>
             <a href="#claim">练习包候补</a>
           </div>
