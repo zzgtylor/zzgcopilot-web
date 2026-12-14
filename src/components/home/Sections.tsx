@@ -140,26 +140,26 @@ const formula = '=SUMIF(A2:A20,"华东区",B2:B20)';
 export function Toolbox() {
   const [copy, setCopy] = useState("");
   const cards = [
-    ["练习文件（筹备中）", "加入候补，练习包上线后通过邮件发送。", FolderOpen],
-    ["结果核对清单", "提交之前，逐项确认交付标准。", ListChecks],
-    ["公式一键复制", "按区域汇总销售额，替换数据即可。", Copy],
-    ["指令演练示例", "对照示例结果，练习描述自己的办公任务。", Sparkles],
+    ["formula", "公式一键复制", "按区域汇总销售额，替换数据即可。", Copy],
+    ["checklist", "结果核对清单", "提交之前，逐项确认交付标准。", ListChecks],
+    ["sandbox", "指令演练示例", "对照示例结果，练习描述自己的办公任务。", Sparkles],
+    ["files", "练习文件（筹备中）", "加入候补，练习包上线后通过邮件发送。", FolderOpen],
   ] as const;
   return (
     <section className="band" id="tools">
       <div className="bound">
         <SectionTitle label="WORK TOOLKIT" title="把方法，变成工具。" />
         <div className="bento">
-          {cards.map(([name, desc, Icon], i) => (
-            <article key={name} className={i === 3 ? "ai-tile" : ""}>
+          {cards.map(([id, name, desc, Icon]) => (
+            <article key={id} className={id === 'sandbox' ? "ai-tile" : ""}>
               <Icon size={23} />
               <h3>{name}</h3>
               <p>{desc}</p>
-              {i === 0 ? (
+              {id === 'files' ? (
                 <a className="tool-link" href="#claim">
                   加入练习包候补 <ArrowRight size={14} />
                 </a>
-              ) : i === 1 ? (
+              ) : id === 'checklist' ? (
                 <div className="checks">
                   {["格式一致", "数值核对", "文件命名"].map((x) => (
                     <label key={x}>
@@ -167,7 +167,7 @@ export function Toolbox() {
                     </label>
                   ))}
                 </div>
-              ) : i === 2 ? (
+              ) : id === 'formula' ? (
                 <button
                   className="formula"
                   onClick={async () => {
@@ -293,7 +293,7 @@ export function Plans() {
               <h3>{n}</h3>
               <strong>{p}</strong>
               <p>{d}</p>
-              <a className="plan-notify" href={`#claim-${tier}`} aria-label={`${n}：上线通知我`}>上线通知我 <ArrowRight size={15} /></a>
+              <a className="plan-notify" href={`#claim-${tier}`} aria-label={`${n}：上线通知我`}>上线通知我</a>
             </article>
           ))}
         </div>

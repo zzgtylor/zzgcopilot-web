@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  BookOpen,
   PanelsTopLeft,
 } from "lucide-react";
 import { Comparison } from "@/components/home/Comparison";
@@ -54,16 +53,13 @@ export default function Home() {
               </div>
               <h1>别再熬夜调格式。</h1>
               <p>
-                跟着中文分步教程做表格、排文档、写汇报。练习包上线后，我们会发邮件通知你。
+                跟着中文分步教程做表格、排文档、写汇报，从手头的真实任务开始。
               </p>
               <div className="actions">
-                <a className="primary" href="#claim">
-                  <BookOpen size={17} />
-                  加入首批通知
-                </a>
-                <a className="secondary" href="/tutorials">
+                <a className="primary" href="/tutorials">
                   浏览全部教程 <ArrowRight size={15} />
                 </a>
+                <a className="secondary" href="#claim">加入首批通知</a>
               </div>
               <div className="stats">
                 <span><b>3</b> 套系统教程</span>
@@ -98,7 +94,7 @@ export default function Home() {
             <strong>资源</strong>
             <a href="#tools">实操工具箱</a>
             <a href="#sandbox">Copilot 指令</a>
-            <a href="#claim">免费练习包</a>
+            <a href="#claim">练习包候补</a>
           </div>
           <div>
             <strong>关于</strong>

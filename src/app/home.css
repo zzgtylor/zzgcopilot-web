@@ -209,6 +209,14 @@
   color: #fff;
   box-shadow: 0 3px 8px #565bbc21;
 }
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.footgrid a[href="#claim"]:is(:focus, :active, :hover)) { scroll-behavior: smooth; }
+}
+.actions .primary {
+  background: var(--ink);
+  color: white;
+  box-shadow: none;
+}
 .primary:hover {
   filter: brightness(1.07);
 }
