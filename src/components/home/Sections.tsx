@@ -136,6 +136,28 @@ export function Tasks() {
     </section>
   );
 }
+export function FeaturedCourses() {
+  return (
+    <section className="band catalog" id="tutorials" aria-label="精选教程目录">
+      <div className="bound">
+        <div className="sectionhead">
+          <SectionTitle label="TUTORIAL LIBRARY" title="精选教程目录" />
+          <a className="quiet" href="/tutorials">查看全部教程 <ArrowRight size={15} /></a>
+        </div>
+        <div className="catalog-grid">
+          {courses.map(c => <article key={c.url}>
+            <div className="catalog-meta">{c.chapters && `${c.chapters} 章 · `}{c.time} 分钟</div>
+            <h3>{c.title}</h3>
+            <p>{c.summary}</p>
+            <div className="catalog-bottom"><small>更新于 <time dateTime={c.date}>{c.date}</time></small>
+              <a href={c.url} aria-label={`开始阅读：${c.title}`}>开始阅读 <ArrowRight size={14} /></a>
+            </div>
+          </article>)}
+        </div>
+      </div>
+    </section>
+  );
+}
 const formula = '=SUMIF(A2:A20,"华东区",B2:B20)';
 export function Toolbox() {
   const [copy, setCopy] = useState("");
@@ -269,30 +291,16 @@ export function Sandbox() {
 }
 export function Plans() {
   return (
-    <section id="tutorials" className="band">
+    <section id="resources" className="band resource-preview">
       <div className="bound">
-        <SectionTitle label="LEARNING PATH" title="选择适合你的学习方式" />
-        <div className="plans">
-          <article>
-            <small>自助学习</small>
-            <h3>免费教程库</h3>
-            <strong>¥0</strong>
-            <ul className="plan-benefits">
-              <li>Excel / PPT / Word 3 套完整图文</li>
-              <li>总计 276 分钟分步实操</li>
-              <li>持续更新，打开即学</li>
-            </ul>
-            <a className="tool-link" href="/tutorials">查看全部教程 →</a>
-          </article>
+        <h2>进阶资源 <span>· 筹备中</span></h2>
+        <div className="resource-strip">
           {[
-            ["模板 / Prompt 包", "¥29–¥59", "计划按办公场景整理模板与指令，可登记上线通知。", "template-pack"],
-            ["系统实操课", "¥199–¥399", "计划围绕完整办公项目编排课程，可登记上线通知。", "system-course"],
-          ].map(([n, p, d, tier]) => (
-            <article key={n}>
-              <small>筹备中</small>
-              <h3>{n}</h3>
-              <strong>{p}</strong>
-              <p>{d}</p>
+            ["模板 / Prompt 包", "¥29–¥59", "template-pack"],
+            ["系统实操课", "¥199–¥399", "system-course"],
+          ].map(([n, p, tier]) => (
+            <article key={tier}>
+              <div><h3>{n}</h3><p>预计 {p}</p></div>
               <a className="plan-notify" href={`#claim-${tier}`} aria-label={`${n}：上线通知我`}>上线通知我</a>
             </article>
           ))}

@@ -1,10 +1,12 @@
 import {
   ArrowRight,
   PanelsTopLeft,
+  Search,
 } from "lucide-react";
 import { Comparison } from "@/components/home/Comparison";
 import {
   Tasks,
+  FeaturedCourses,
   Toolbox,
   Sandbox,
   Plans,
@@ -41,6 +43,7 @@ export default function Home() {
             <a href="#tasks">实操任务</a>
             <a href="/tutorials">全部教程</a>
             <a href="#about">关于</a>
+            <a className="catalog-search" href="/tutorials?focus=search" aria-label="搜索教程"><Search aria-hidden="true" size={18} /></a>
           </nav>
         </div>
       </header>
@@ -71,6 +74,7 @@ export default function Home() {
           </div>
         </section>
         <Tasks />
+        <FeaturedCourses />
         <Toolbox />
         <Sandbox />
         <Plans />
@@ -102,6 +106,7 @@ export default function Home() {
             <a href="https://zzgcopilot.com/privacy-policy">隐私政策</a>
           </div>
         </div>
+        <p className="bound catalog-footnote">持续更新中 · 最近更新：2026 年 9 月 · 累计 3 套完整图文教程</p>
         <div className="bound legal">
           <span>© 2026 ZZGCopilot</span>
           <span>本站为独立中文教程站，非 Microsoft 官方网站。</span>

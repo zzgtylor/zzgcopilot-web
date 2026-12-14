@@ -83,9 +83,10 @@ export default async function HomePage({ searchParams }: { searchParams?: Promis
         </div>
 
         <div className="flex shrink-0 items-center gap-3.5">
-          {settings.showHeaderSearch ? <form action="/tutorials" method="get" className="relative">
+          {settings.showHeaderSearch || resolvedSearchParams?.focus === 'search' ? <form action="/tutorials" method="get" className="relative">
             <input
               type="search"
+              autoFocus={resolvedSearchParams?.focus === 'search'}
               name="q"
               defaultValue={query}
               aria-label="搜索教程"
